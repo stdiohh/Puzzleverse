@@ -32,9 +32,10 @@
   const seeded = (n,len) => {let x=(n+1)*2654435761>>>0; x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%len;};
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function mount(id,mode,root,onStart) {
-    const daily=mode==="daily", seed=dayNumber()+(daily?0:Math.floor(Math.random()*100000));
-    const puzzleIndex=seeded(seed,100000);
-    const storeKey="pv-game-"+id+"-"+(daily?new Date().toISOString().slice(0,10):"practice");
+    const daily=mode==="daily", practiceSeedKey="pv-practice-seed-"+id;
+    let seed=daily?dayNumber():Number(sessionStorage.getItem(practiceSeedKey));
+    if(!daily&&!seed){seed=dayNumber()+Math.floor(Math.random()*100000)+1;sessionStorage.setItem(practiceSeedKey,String(seed));}
+    const storeKey="pv-game-"+id+"-"+(daily?new Date().toISOString().slice(0,10):"practice-"+seed);
     let saved={}; try{saved=JSON.parse(localStorage.getItem(storeKey)||"{}");}catch(e){}
     const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(state));}catch(e){}};
     const shell=(subtitle,body)=>{root.innerHTML='<div class="play-shell"><div class="play-meta"><span class="tag">'+(daily?"DAILY CHALLENGE":"PRACTICE MODE")+'</span><span class="play-date">'+(daily?"Puzzle #"+(dayNumber()+1):"Unlimited play")+'</span></div><p class="play-subtitle">'+subtitle+'</p>'+body+'<div class="play-feedback" id="playFeedback" aria-live="polite"></div></div>';};
@@ -63,7 +64,7 @@
       };
       const submit=()=>{const w=input.value.trim().toLowerCase();if(w.length!==5)return feedback("Enter a five-letter word.","error");if(!VALID.has(w))return feedback("That word isn't in this game's word list.","error");if(guesses.includes(w))return feedback("You've already tried that word.","error");guesses.push(w);input.value="";finished=w===answer||guesses.length===6;state.guesses=guesses;state.finished=finished;save();paint();if(w===answer)done("Brilliant! You found "+answer.toUpperCase()+" in "+guesses.length+" tries.");else if(finished)done("The word was "+answer.toUpperCase()+". Try another puzzle!");else feedback("Guess "+(guesses.length+1)+" of 6.","");};
       root.querySelector("#wordSubmit").onclick=submit;input.addEventListener("keydown",e=>{if(e.key==="Enter")submit();});
-      root.querySelector("#wordReset").onclick=()=>{if(daily)return feedback("Daily puzzle is saved for today. Try Practice for another word.","");localStorage.removeItem(storeKey);mount(id,mode,root,onStart);};
+      root.querySelector("#wordReset").onclick=()=>{if(daily)return feedback("Daily puzzle is saved for today. Try Practice for another word.","");localStorage.removeItem(storeKey);sessionStorage.removeItem(practiceSeedKey);mount(id,mode,root,onStart);};
       paint();if(finished)done(guesses[guesses.length-1]===answer?"You already solved today's word!":"Puzzle complete. The answer was "+answer.toUpperCase()+".");
       else if(guesses.length)feedback("Welcome back — your guesses are saved.","");
     }
