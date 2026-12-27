@@ -52,7 +52,12 @@
       const board=root.querySelector("#wordBoard"),input=root.querySelector("#wordInput");
       const paint=()=>{
         board.innerHTML="";
-        for(let r=0;r<6;r++){const row=document.createElement("div");row.className="word-row";for(let c=0;c<5;c++){const cell=document.createElement("span");cell.className="word-cell";if(guesses[r]){const ch=guesses[r][c];cell.textContent=ch;cell.classList.add(answer[c]===ch?"correct":answer.includes(ch)?"present":"absent");}row.appendChild(cell);}board.appendChild(row);}
+        for(let r=0;r<6;r++){const row=document.createElement("div");row.className="word-row";let marks=[];
+          if(guesses[r]){const guess=guesses[r];let remaining=answer.split("");marks=Array(5).fill("absent");
+            for(let c=0;c<5;c++)if(guess[c]===answer[c]){marks[c]="correct";remaining[c]=null;}
+            for(let c=0;c<5;c++)if(marks[c]!=="correct"){const at=remaining.indexOf(guess[c]);if(at>=0){marks[c]="present";remaining[at]=null;}}
+          }
+          for(let c=0;c<5;c++){const cell=document.createElement("span");cell.className="word-cell";if(guesses[r]){cell.textContent=guesses[r][c];cell.classList.add(marks[c]);}row.appendChild(cell);}board.appendChild(row);}
         const keys="QWERTYUIOPASDFGHJKLZXCVBNM".split("");root.querySelector("#wordKeys").innerHTML=keys.map(k=>'<button class="key" data-key="'+k+'">'+k+'</button>').join("")+'<button class="key key-wide" data-key="ENTER">ENTER</button><button class="key key-wide" data-key="BACK">⌫</button>';
         root.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>{if(finished)return;const k=b.dataset.key;if(k==="ENTER")submit();else if(k==="BACK")input.value=input.value.slice(0,-1);else if(input.value.length<5)input.value+=k;input.focus();}));
       };
