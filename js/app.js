@@ -47,10 +47,10 @@
   }));
   $("launchGame").addEventListener("click",()=>{
     if(!activeGame) return;
-    Store.recordPlay(activeGame.id,activeMode);
-    $("gamePlaceholder").querySelector("h3").textContent=`${activeGame.name} — ${activeMode==="daily"?"Daily challenge":"Practice mode"}`;
-    $("gamePlaceholder").querySelector("p").textContent="This session has been recorded in your local statistics. The actual puzzle board will be connected when this game's module is implemented.";
-    renderStats(); renderGames();
+    $("modePanel").classList.add("hidden");
+    $("gamePlaceholder").classList.add("hidden");
+    $("gamePlayRoot").classList.remove("hidden");
+    PuzzleGames.mount(activeGame.id,activeMode,$("gamePlayRoot"),()=>{Store.recordPlay(activeGame.id,activeMode);renderStats();renderGames();});
   });
   function renderStats() {
     const stats=Store.getStats();
