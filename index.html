@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Puzzleverse — Daily Games</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-page="home" aria-label="Puzzleverse home">
+        <span class="brand-mark">P</span><span>Puzzleverse</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home">Discover</button>
+        <button class="nav-link" data-page="stats">Statistics</button>
+      </nav>
+      <button class="icon-button" id="themeToggle" aria-label="Switch theme" title="Switch theme">☾</button>
+    </header>
+    <main id="main">
+      <section id="homePage" class="page">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">YOUR DAILY PUZZLE ARCADE</p>
+            <h1>A little challenge.<br><span>A lot of fun.</span></h1>
+            <p class="hero-copy">Five games, fresh daily challenges, and unlimited practice whenever you want.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="tile tile-a">P</span><span class="tile tile-b">?</span>
+            <span class="tile tile-c">✦</span><span class="tile tile-d">5</span>
+          </div>
+        </div>
+        <div class="section-heading">
+          <div><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2>Game library</h2></div>
+          <span class="subtle" id="playedSummary">0 games played</span>
+        </div>
+        <div class="game-grid" id="gameGrid"></div>
+        <footer class="footer-note">New day, new puzzles. Your progress stays on this device.</footer>
+      </section>
+      <section id="gamePage" class="page hidden">
+        <button class="back-button" id="backHome">← Back to games</button>
+        <div class="game-intro">
+          <div class="game-icon large" id="activeIcon">W</div>
+          <p class="eyebrow">PUZZLEVERSE GAME</p>
+          <h1 id="activeTitle">Wordle</h1>
+          <p class="hero-copy" id="activeDescription"></p>
+        </div>
+        <div class="mode-panel">
+          <div><p class="eyebrow">CHOOSE A MODE</p><h2>How do you want to play?</h2></div>
+          <div class="mode-options">
+            <button class="mode-card selected" data-mode="daily"><span class="mode-symbol">☀</span><strong>Daily challenge</strong><span>One shared puzzle for today.</span></button>
+            <button class="mode-card" data-mode="practice"><span class="mode-symbol">∞</span><strong>Practice mode</strong><span>Play whenever you like.</span></button>
+          </div>
+          <div class="launch-row"><p id="modeHint">A fresh challenge every day.</p><button class="primary-button" id="launchGame">Continue <span>→</span></button></div>
+        </div>
+        <div class="coming-soon" id="gamePlaceholder">
+          <span class="placeholder-spark">✦</span>
+          <h3>Game module ready to plug in</h3>
+          <p>The shared framework is in place. The actual puzzle mechanics will be added to this game next.</p>
+        </div>
+      </section>
+      <section id="statsPage" class="page hidden">
+        <p class="eyebrow">YOUR PUZZLEVERSE</p><h1>Your statistics</h1>
+        <p class="hero-copy">A snapshot of your puzzle journey on this device.</p>
+        <div class="stats-overview" id="statsOverview"></div>
+        <div class="section-heading"><div><p class="eyebrow">BY GAME</p><h2>Game breakdown</h2></div></div>
+        <div class="stats-list" id="statsList"></div>
+        <button class="text-button" id="resetStats">Reset all local statistics</button>
+      </section>
+    </main>
+  </div>
+  <script src="js/games.js"></script><script src="js/storage.js"></script><script src="js/app.js"></script>
+</body>
+</html>
