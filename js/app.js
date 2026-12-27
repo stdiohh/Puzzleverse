@@ -46,11 +46,26 @@
     $("modeHint").textContent=activeMode==="daily"?"A fresh challenge every day.":"Practice as often as you want.";
   }));
   $("launchGame").addEventListener("click",()=>{
-    if(!activeGame) return;
-    $("modePanel").classList.add("hidden");
-    $("gamePlaceholder").classList.add("hidden");
-    $("gamePlayRoot").classList.remove("hidden");
-    PuzzleGames.mount(activeGame.id,activeMode,$("gamePlayRoot"),()=>{Store.recordPlay(activeGame.id,activeMode);renderStats();renderGames();});
+    if(!activeGame) {
+      $("modeHint").textContent="Please choose a game first, then try again.";
+      return;
+    }
+    const root=$("gamePlayRoot");
+    try {
+      if(!window.PuzzleGames || typeof window.PuzzleGames.mount!=="function") {
+        throw new Error("Game engine didn't load. Refresh the page to load the latest version.");
+      }
+      window.PuzzleGames.mount(activeGame.id,activeMode,root,()=>{
+        Store.recordPlay(activeGame.id,activeMode);
+        renderStats(); renderGames();
+      });
+      $("modePanel").classList.add("hidden");
+      $("gamePlaceholder").classList.add("hidden");
+      root.classList.remove("hidden");
+    } catch(error) {
+      console.error("Puzzleverse launch error:",error);
+      $("modeHint").textContent="Couldn't start this game: "+(error && error.message ? error.message : "unknown error");
+    }
   });
   function renderStats() {
     const stats=Store.getStats();
