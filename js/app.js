@@ -31,7 +31,11 @@
     $("activeDescription").textContent=activeGame.description;
     document.querySelectorAll(".mode-card").forEach(b=>b.classList.toggle("selected",b.dataset.mode==="daily"));
     $("modeHint").textContent="A fresh challenge every day.";
-    $("gamePlaceholder").querySelector("h3").textContent=`${activeGame.name} module ready to plug in`;
+    $("modePanel").classList.remove("hidden");
+    $("gamePlayRoot").classList.add("hidden");
+    $("gamePlaceholder").classList.remove("hidden");
+    $("gamePlayRoot").innerHTML="";
+    $("gamePlaceholder").querySelector("h3").textContent=`${activeGame.name} is ready to play`;
     showPage("game");
   }
   document.querySelectorAll(".nav-link,[data-page='home']").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
