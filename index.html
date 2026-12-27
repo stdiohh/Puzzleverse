@@ -47,7 +47,7 @@
           <h1 id="activeTitle">Wordle</h1>
           <p class="hero-copy" id="activeDescription"></p>
         </div>
-        <div class="mode-panel">
+        <div class="mode-panel" id="modePanel">
           <div><p class="eyebrow">CHOOSE A MODE</p><h2>How do you want to play?</h2></div>
           <div class="mode-options">
             <button class="mode-card selected" data-mode="daily"><span class="mode-symbol">☀</span><strong>Daily challenge</strong><span>One shared puzzle for today.</span></button>
@@ -55,6 +55,7 @@
           </div>
           <div class="launch-row"><p id="modeHint">A fresh challenge every day.</p><button class="primary-button" id="launchGame">Continue <span>→</span></button></div>
         </div>
+        <div id="gamePlayRoot" class="game-play-root hidden"></div>
         <div class="coming-soon" id="gamePlaceholder">
           <span class="placeholder-spark">✦</span>
           <h3>Game module ready to plug in</h3>
@@ -71,6 +72,6 @@
       </section>
     </main>
   </div>
-  <script src="js/games.js"></script><script src="js/storage.js"></script><script src="js/app.js"></script>
+  <script src="js/games.js"></script><script src="js/storage.js"></script><script src="js/gameplay.js"></script><script src="js/app.js"></script>
 </body>
 </html>
